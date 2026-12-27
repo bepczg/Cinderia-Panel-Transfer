@@ -1,8 +1,8 @@
 ﻿param([string]$SteamApps, [string]$OutputDirectory, [switch]$NoOpen)
 
 $ErrorActionPreference = 'Stop'
-$branch = 'coop_beta'
-$build = '27067449'
+
+$supported = @('coop_beta/27067449', 'coop_beta/27580435', 'test3/26818739')
 if (-not $OutputDirectory) { $OutputDirectory = [Environment]::GetFolderPath('DesktopDirectory') }
 if (-not (Test-Path -LiteralPath $OutputDirectory -PathType Container)) {
     $OutputDirectory = [Environment]::GetFolderPath('MyDocuments')
@@ -48,7 +48,7 @@ function Find-Game {
             Target = Get-VdfValue $content 'TargetBuildID'
         }
     }
-    $preferred = @($games | Where-Object { $_.Branch -eq $branch -and $_.Build -eq $build } | Select-Object -First 1)
+    $preferred = @($games | Where-Object { $supported -contains ($_.Branch + '/' + $_.Build) } | Select-Object -First 1)
     if ($preferred.Count -gt 0) { return $preferred[0] }
     $first = @($games | Select-Object -First 1)
     if ($first.Count -gt 0) { return $first[0] }

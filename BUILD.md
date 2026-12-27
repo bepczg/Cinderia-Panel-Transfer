@@ -1,10 +1,10 @@
-# 在 Windows 上编译面板 0.7.0 和转账 0.3.0
+# 在 Windows 上编译面板 0.7.1 和转账 0.3.1
 
 把这份目录里的文件合入仓库根目录。两个插件共用 `src/CompatibilityNotice.cs`，请保留它与两个源码目录的相对位置。
 
 ## 准备工具和引用
 
-1. 用 Steam 安装《灰烬之国》。发布基准是 `coop_beta`，构建号 `27067449`。在 Steam 里用「管理 → 浏览本地文件」打开游戏目录，确认其中有 `Cinderia_Data/Managed/Assembly-CSharp.dll`。
+1. 用 Steam 安装《灰烬之国》。本次编译基准是 `test3` 构建 `26818739`，也保留 `coop_beta` 的接口路径。在 Steam 里用「管理 → 浏览本地文件」打开游戏目录，确认其中有 `Cinderia_Data/Managed/Assembly-CSharp.dll`。
 2. 解压官方 [BepInEx 5.4.23.6 Windows x64](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.6)。记下解压包里 `BepInEx/core` 的路径，其中应有 `BepInEx.dll` 和 `0Harmony.dll`。也可使用游戏目录里已安装的同版本 `BepInEx/core`。
 3. 打开 Windows PowerShell，进入仓库根目录。编译脚本用 Windows 的 .NET Framework 64 位 C# 编译器 `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe`，并通过参数读取游戏和 BepInEx 的程序集。
 
@@ -32,7 +32,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath @(
 
 ## 打包
 
-源码合入仓库后，可使用仓库已有的 [v0.7.0 安装器模板](https://github.com/bepczg/Cinderia-Panel-Transfer/tree/v0.7.0/installer)，其中的 `Install.cmd`、`Uninstall.cmd` 和明文脚本会按发布结构复制。保留官方 BepInEx ZIP，另准备[对应版本的许可证文件](https://github.com/BepInEx/BepInEx/blob/v5.4.23.6/LICENSE)。打包脚本会核验加载器 ZIP 的 SHA-256。
+使用当前源码对应的 [安装器模板](installer)，其中的 `Install.cmd`、`Uninstall.cmd` 和明文脚本会按发布结构复制。保留官方 BepInEx ZIP，另准备[对应版本的许可证文件](https://github.com/BepInEx/BepInEx/blob/v5.4.23.6/LICENSE)。打包脚本会核验加载器 ZIP 的 SHA-256。
 
 ```powershell
 $loaderZip = (Read-Host '输入 BepInEx_win_x64_5.4.23.6.zip 的路径').Trim('"')
@@ -49,3 +49,5 @@ $packageOut = Join-Path $buildRoot 'packages'
 ```
 
 如果模板放在别处，用 `-InstallerRoot` 指向包含 `TeammatePanel` 和 `WalletTransfer` 两个子目录的目录。脚本会输出 ZIP 的 SHA-256，并保留同名的已有 ZIP。
+
+两个单包生成后，执行 `& ./src/Package-Bundle.ps1 -PackageDirectory $packageOut` 生成合集。中间目录保留在输出目录，便于核对文件。

@@ -121,12 +121,32 @@ namespace CinderiaTeammatePanel
             widget.SetXY(x - content.x * scale, y - content.y * scale);
         }
 
+        private static readonly System.Reflection.MethodInfo DescribeWithRole = FindDescription(typeof(Rogue.Data.MagicCard), typeof(string));
+        private static readonly System.Reflection.MethodInfo DescribeCard = FindDescription(typeof(Rogue.Data.MagicCard));
+
+        private static System.Reflection.MethodInfo FindDescription(params Type[] signature)
+        {
+            var method = typeof(UI_二选一面板).GetMethod("处理魔卡介绍",
+                System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static,
+                null, signature, null);
+            return method != null && method.ReturnType == typeof(string) ? method : null;
+        }
+
+        internal static void Check(CinderiaCompatibility.CompatibilityNotice check)
+        {
+            check.Require("魔卡说明格式化", typeof(UI_二选一面板), "处理魔卡介绍", DescribeWithRole ?? DescribeCard);
+        }
+
         internal static string GetDescription(CardRow card, bool showDetails = true)
         {
             var data = card.Data;
             if (data == null)
                 return card.Detail;
-            string description = UI_二选一面板.处理魔卡介绍(data, card.Role ?? "");
+            string description = null;
+            if (DescribeWithRole != null)
+                description = (string)DescribeWithRole.Invoke(null, new object[] { data, card.Role ?? "" });
+            else if (DescribeCard != null)
+                description = (string)DescribeCard.Invoke(null, new object[] { data });
             if (string.IsNullOrWhiteSpace(description))
                 description = data.introduce ?? "";
             var descriptions = description.Split('☆');

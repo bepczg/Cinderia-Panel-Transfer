@@ -9,7 +9,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$version = @{ TeammatePanel = '0.7.0'; WalletTransfer = '0.3.0' }[$Plugin]
+$version = @{ TeammatePanel = '0.7.1'; WalletTransfer = '0.3.1' }[$Plugin]
 $dllName = "Cinderia$Plugin.dll"
 $loaderName = 'BepInEx_win_x64_5.4.23.6.zip'
 $loaderHash = '6C57A714A892EFB4E9E1FEF63D608A3391F30EC984031C465404E4EE381A0755'
@@ -27,7 +27,7 @@ if ($license.PSIsContainer -or $license.Length -eq 0) {
 }
 $setup = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $templates 'files/Setup.ps1')
 if (!$setup.Contains(('$version = ''' + $version + ''''))) {
-    throw "The installer templates must be from v0.7.0 and match $Plugin $version."
+    throw "The installer templates must match $Plugin $version."
 }
 
 $files = @('Install.cmd', 'Uninstall.cmd', 'README.txt', 'files/Setup.ps1', 'files/payload/BepInEx-compat.cfg')

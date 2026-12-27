@@ -1,5 +1,5 @@
 @echo off
-rem Cinderia TeammatePanel 0.7.0 - remove this plugin only
+rem Cinderia TeammatePanel 0.7.1 - remove this plugin only
 rem Runs the plain-text PowerShell script next to this file. Read it before running if you like.
 setlocal
 chcp 65001 >nul

@@ -16,7 +16,7 @@ namespace CinderiaTeammatePanel
     [DefaultExecutionOrder(1000)]
     public sealed class TeammatePanel : BaseUnityPlugin
     {
-        private const string Version = "0.7.0";
+        private const string Version = "0.7.1";
 #if NO_SKILL_SYNC
         private const string PluginName = "Cinderia Teammate Panel (No Skill Sync)";
 #else

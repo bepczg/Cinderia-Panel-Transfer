@@ -1,5 +1,5 @@
 @echo off
-rem Cinderia TeammatePanel 0.7.0 - install or update
+rem Cinderia TeammatePanel 0.7.1 - install or update
 rem Runs the plain-text PowerShell script next to this file. Read it before running if you like.
 setlocal
 chcp 65001 >nul

@@ -17,7 +17,7 @@ namespace CinderiaWalletTransfer
     [DefaultExecutionOrder(2000)]
     public sealed class WalletTransferPlugin : BaseUnityPlugin
     {
-        private const string Version = "0.3.0";
+        private const string Version = "0.3.1";
         private CompatibilityNotice compatibility;
         private const float HoldTime = .55f;
         private static WalletTransferPlugin active;

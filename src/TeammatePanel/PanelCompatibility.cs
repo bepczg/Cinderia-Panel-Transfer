@@ -8,6 +8,7 @@ namespace CinderiaTeammatePanel
         internal static void Start(CompatibilityNotice check, CombatLiveFeed feed, EquipmentColumn equipment, ControllerBrowse controller)
         {
             GameSnapshots.Check(check);
+            CardTooltip.Check(check);
             feed.Available = CombatLiveFeed.Check(check);
             equipment.TooltipsEnabled = EquipmentTooltip.Check(check);
             controller.Available = ControllerBrowse.Check(check);

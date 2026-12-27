@@ -2,6 +2,7 @@ BUILD.md
 FILE-LIST.txt
 RELEASE-SOURCE-VERIFICATION.md
 src/CompatibilityNotice.cs
+src/Package-Bundle.ps1
 src/Package-Release.ps1
 src/TeammatePanel/BossDistanceHud.cs
 src/TeammatePanel/Build.ps1

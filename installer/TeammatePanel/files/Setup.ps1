@@ -9,9 +9,9 @@ param(
 
 $ErrorActionPreference = 'Stop'
 if (-not $StateRoot) { $StateRoot = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Cinderia-Mod-Test-Backups' }
-$build = '27067449'
-$branch = 'coop_beta'
-$version = '0.7.0'
+$supported = @('coop_beta/27067449', 'coop_beta/27580435', 'test3/26818739')
+
+$version = '0.7.1'
 $pluginFile = 'BepInEx\plugins\CinderiaTeammatePanel\CinderiaTeammatePanel.dll'
 $loaderName = 'BepInEx_win_x64_5.4.23.6.zip'
 $loaderHash = '6C57A714A892EFB4E9E1FEF63D608A3391F30EC984031C465404E4EE381A0755'
@@ -59,7 +59,7 @@ function Find-Game {
             Target = Get-VdfValue $content 'TargetBuildID'
         }
     }
-    $preferred = @($games | Where-Object { $_.Branch -eq $branch -and $_.Build -eq $build } | Select-Object -First 1)
+    $preferred = @($games | Where-Object { $supported -contains ($_.Branch + '/' + $_.Build) } | Select-Object -First 1)
     if ($preferred.Count -gt 0) { return $preferred[0] }
     $first = @($games | Select-Object -First 1)
     if ($first.Count -gt 0) { return $first[0] }
@@ -251,11 +251,11 @@ function Clear-SoloFiles($Files) {
 
 function Install-Panel($Game) {
     Assert-GameClosed $Game.Path
-    if ($Game.Branch -ne $branch -or $Game.Build -ne $build -or ($Game.Target -and $Game.Target -ne $Game.Build)) {
-        Write-Host "测试版本为 $branch 构建 $build。当前分支 $($Game.Branch)，构建 $($Game.Build)。"
+    if ($supported -notcontains ($Game.Branch + '/' + $Game.Build) -or ($Game.Target -and $Game.Target -ne $Game.Build)) {
+        Write-Host "适配版本为 $($supported -join '、')。当前分支 $($Game.Branch)，构建 $($Game.Build)。"
         if ((Read-Host '此版本未经测试，可能部分功能失效，是否继续安装（Y/N）') -ne 'Y') {
             Write-Host '已取消安装。'
-            return
+            exit 2
         }
     }
     $soloFiles = @(Get-PluginFiles $Game.Path)

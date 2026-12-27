@@ -14,13 +14,21 @@ namespace CinderiaWalletTransfer
         private const int Channel = 176;
         private static readonly PropertyInfo RoomSnapshot = typeof(GameNetworkState).GetProperty("Network房间会话快照");
         private static readonly FieldInfo RoomId = RoomSnapshot == null ? null : RoomSnapshot.PropertyType.GetField("房间Id");
-        private static readonly PropertyInfo GuestLobby = typeof(SteamLobbyCoordinator).GetProperty("本机作为队友所在大厅Id",
-            BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+        private const BindingFlags LobbyFlags = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
+        private static readonly PropertyInfo GuestLobby = FindLobby("本机作为队友所在大厅Id") ?? FindLobby("反馈用当前大厅号");
+
+        private static PropertyInfo FindLobby(string name)
+        {
+            var property = typeof(SteamLobbyCoordinator).GetProperty(name, LobbyFlags);
+            return property != null && property.PropertyType == typeof(ulong) && property.GetGetMethod(true) != null
+                ? property : null;
+        }
+
         internal static bool Check(CinderiaCompatibility.CompatibilityNotice check)
         {
             return check.Require("联机转账", typeof(GameNetworkState), "Network房间会话快照", RoomSnapshot)
                 & check.Require("联机转账", RoomSnapshot == null ? "房间会话快照" : RoomSnapshot.PropertyType.Name, "房间Id", RoomId != null)
-                & check.Require("联机转账", typeof(SteamLobbyCoordinator), "本机作为队友所在大厅Id", GuestLobby)
+                & check.Require("联机转账", typeof(SteamLobbyCoordinator), "本机作为队友所在大厅Id / 反馈用当前大厅号", GuestLobby)
                 & LocalWallet.CheckMembers(check);
         }
 

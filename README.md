@@ -25,8 +25,9 @@
 
 | 文件 | 内容 |
 |---|---|
-| `Cinderia-TeammatePanel-0.7.0.zip` | 队友构筑面板 |
-| `Cinderia-WalletTransfer-0.3.0.zip` | 队友转账 |
+| `Cinderia-Panel-0.7.1-Transfer-0.3.1.zip` | 合集，解压后双击根目录 Install.cmd，单独卸载请进对应子目录 |
+| `Cinderia-TeammatePanel-0.7.1.zip` | 队友构筑面板 |
+| `Cinderia-WalletTransfer-0.3.1.zip` | 队友转账 |
 
 **联机的每个人都要安装**，版本也要一致。
 
@@ -49,9 +50,9 @@
 
 ## 适用版本
 
-目前支持 Steam 的 coop_beta 测试分支（构建 ID 27067449）。
+本次适配 Steam test3（26818739），保留 coop_beta（27067449、27580435）接口路径。双方请使用相同的游戏版本和插件版本。
 
-切换方法：Steam 库里右键游戏 → 属性 → 测试版，选择 coop_beta。
+切换方法：Steam 库里右键游戏 → 属性 → 测试版，选择双方都有权限使用的同一分支。
 
 在其他游戏版本上安装时，安装器会询问是否继续。游戏更新后如果有功能失效，进入对局时会提示一次，失效的具体内容写在游戏目录的 `BepInEx\LogOutput.log` 里。
 
